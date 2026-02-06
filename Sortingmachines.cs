@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace Sort
 {
-    class Sortingmachines
+    class SortingMachines
     {
-        public static void BubbleSort(List<int> n)
+        public static event Action<List<int>>? RoundFinished;
+        public static List<int> BubbleSort(List<int> n)
         {
             int temp;
 
@@ -18,62 +19,41 @@ namespace Sort
                 {
                     if (n[i] > n[i + 1])
                     {
-                        //foreach (int p in n)
-                        //{
-                        //    Console.Write($"{p}  ");
-                        //}
-                        //Console.WriteLine("\n");
-                        //Console.WriteLine($"Operation:{_round += 1}");
                         temp = n[i + 1];
                         n[i + 1] = n[i];
                         n[i] = temp;
+                        RoundFinished?.Invoke(n);
                     }
                 }
             }
-            Console.WriteLine("Bubble sorted:");
-            foreach (int p in n)
-                Console.Write($"{p}  ");
-            Console.WriteLine("\n");
-            Inputhandler.ChoosePrint(n);
-
+            return n;
         }
 
 
-        static void BubbleSortDescending(List<int> n)
-        {
-            int temp;
-            int _round = 0;
-            Console.WriteLine("Bubblesort descenting:");
+        //static List<int> BubbleSortDescending(List<int> n) // Optionale Descending Sorting (Übungszweck)
+        //{
+        //    int temp;
+        //
+        //    for (int j = 0; j < n.Count; j++)
+        //    {
+        //        for (int i = 0; i < n.Count - 1; i++)
+        //        {
+        //            if (n[i] < n[i + 1])
+        //            {   
+        //                temp = n[i];
+        //                n[i] = n[i + 1];
+        //                n[i + 1] = temp;
+        //                RoundFinished?.Invoke(n);
+        //            }
+        //        }
+        //    }
+        //    return n;
+        //}
 
-            for (int j = 0; j < n.Count; j++)
-            {
-                for (int i = 0; i < n.Count - 1; i++)
-                {
-                    if (n[i] < n[i + 1])
-                    {
-                        //foreach (int p in n)
-                        //{
-                        //    Console.Write($"{p}  ");
-                        //}
-                        //Console.WriteLine("\n");
-                        //Console.WriteLine($"Operation:{_round += 1}");
-                        temp = n[i];
-                        n[i] = n[i + 1];
-                        n[i + 1] = temp;
-                    }
-                }
-            }
-            Console.WriteLine("Bubble sorted:");
-            foreach (int p in n)
-                Console.Write($"{p}  ");
-            Console.WriteLine("\n");
-        }
-
-        public static void StalinSort(List<int> n)
+        public static List<int> StalinSort(List<int> n)
         {
             List<int> sorted = new List<int>();
             int currentHighest = int.MinValue;
-            Console.WriteLine("StalinSort ascending : ");
 
             for (int i = 0; i < n.Count; i++)
             {
@@ -81,34 +61,24 @@ namespace Sort
                 {
                     sorted.Add(n[i]);
                     currentHighest = n[i];
-
-                    //foreach (var p in sorted)
-                    //{
-                    //    Console.Write($"{p}  ");
-                    //}
-                    //Console.WriteLine("\n");
-                    //Console.WriteLine($"Operation:{_round += 1}");
+                    RoundFinished?.Invoke(sorted);
                 }
             }
             n = sorted.ToList();
-           
-            Inputhandler.ChoosePrint(n);
+            return n;
         }
 
-        //static void StalinSortDescendig(List<int> n)
+        //static void StalinSortDescendig(List<int> n) // Optionale Descending Sorting (Übungszweck)
         //{
         //    List<int> sorted = new List<int>();
         //    int currentHighest = int.MaxValue;
-        //    int _round = 0;
-        //    Console.WriteLine("StalinSort descending : ");
-        //
+        
         //    for (int i = 0; i < n.Count; i++)
         //    {
         //        if (currentHighest > n[i])
         //        {
         //            sorted.Add(n[i]);
         //            currentHighest = n[i];
-        //
         //            //foreach (var p in sorted)
         //            //{
         //            //    Console.Write($"{p}  ");
@@ -118,15 +88,10 @@ namespace Sort
         //        }
         //    }
         //    n = sorted.ToList();
-        //
-        //    Console.WriteLine("StalinSort sorted:");
-        //
-        //    foreach (int p in n)
-        //        Console.Write($"{p}  ");
-        //    Console.WriteLine("\n");
+        //    GameManager.ChoosePrint(n);
         //}
 
-        public static void CorrectionSort(List<int> n)
+        public static List<int> CorrectionSort(List<int> n)
         {
             int temp;
             Console.WriteLine("CorrectionSort sorting:");
@@ -139,23 +104,14 @@ namespace Sort
                     n[i] = n[i + 1];
                     n[i + 1] = temp;
                     i--;
-                    //foreach (int p in n)
-                    //{
-                    //    Console.Write($"{p}  ");
-                    //}
-                    //Console.WriteLine("\n");
-                    //Console.WriteLine($"Operation:{_round += 1}");
+                    RoundFinished?.Invoke(n);
 
                 }
                 else { i++; }
 
             }
-            foreach (int p in n)
-            {
-                Console.Write($"{p}  ");
-            }
-            Console.WriteLine("\n");
-            Inputhandler.ChoosePrint(n);
+
+            return n;
         }
     }
 }
