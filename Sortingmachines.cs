@@ -8,110 +8,67 @@ namespace Sort
 {
     class SortingMachines
     {
-        public static event Action<List<int>>? RoundFinished;
-        public static List<int> BubbleSort(List<int> n)
+        public static event Action<List<int>>? RoundFinished;  // Event: wird nach jedem Sortierschritt ausgelöst.
+        public static List<int> BubbleSort(List<int> numbers) // Sortiert die Liste mit BubbleSort also tauscht direkte Nachbarn wenn Bedingung erfüllt ist und geht ein Index weiter
         {
             int temp;
 
-            for (int j = 0; j < n.Count; j++)
+            for (int j = 0; j < numbers.Count; j++)
             {
-                for (int i = 0; i < n.Count - 1; i++)
+                for (int i = 0; i < numbers.Count - 1; i++)
                 {
-                    if (n[i] > n[i + 1])
+                    if (numbers[i] > numbers[i + 1])
                     {
-                        temp = n[i + 1];
-                        n[i + 1] = n[i];
-                        n[i] = temp;
-                        RoundFinished?.Invoke(n);
+                        temp = numbers[i + 1];
+                        numbers[i + 1] = numbers[i];
+                        numbers[i] = temp;
+                        RoundFinished?.Invoke(numbers);
                     }
                 }
             }
-            return n;
+            return numbers;
         }
 
 
-        //static List<int> BubbleSortDescending(List<int> n) // Optionale Descending Sorting (Übungszweck)
-        //{
-        //    int temp;
-        //
-        //    for (int j = 0; j < n.Count; j++)
-        //    {
-        //        for (int i = 0; i < n.Count - 1; i++)
-        //        {
-        //            if (n[i] < n[i + 1])
-        //            {   
-        //                temp = n[i];
-        //                n[i] = n[i + 1];
-        //                n[i + 1] = temp;
-        //                RoundFinished?.Invoke(n);
-        //            }
-        //        }
-        //    }
-        //    return n;
-        //}
-
-        public static List<int> StalinSort(List<int> n)
+        public static List<int> StalinSort(List<int> numbers)  // StalinSort: behält nur Zahlen, die größer als die vorherige sind.
         {
             List<int> sorted = new List<int>();
             int currentHighest = int.MinValue;
 
-            for (int i = 0; i < n.Count; i++)
+            for (int i = 0; i < numbers.Count; i++)
             {
-                if (currentHighest < n[i])
+                if (currentHighest < numbers[i])
                 {
-                    sorted.Add(n[i]);
-                    currentHighest = n[i];
+                    sorted.Add(numbers[i]);
+                    currentHighest = numbers[i];
                     RoundFinished?.Invoke(sorted);
                 }
             }
-            n = sorted.ToList();
-            return n;
+            numbers = sorted.ToList();
+            return numbers;
         }
 
-        //static void StalinSortDescendig(List<int> n) // Optionale Descending Sorting (Übungszweck)
-        //{
-        //    List<int> sorted = new List<int>();
-        //    int currentHighest = int.MaxValue;
-        
-        //    for (int i = 0; i < n.Count; i++)
-        //    {
-        //        if (currentHighest > n[i])
-        //        {
-        //            sorted.Add(n[i]);
-        //            currentHighest = n[i];
-        //            //foreach (var p in sorted)
-        //            //{
-        //            //    Console.Write($"{p}  ");
-        //            //}
-        //            //Console.WriteLine("\n");
-        //            //Console.WriteLine($"Operation:{_round += 1}");
-        //        }
-        //    }
-        //    n = sorted.ToList();
-        //    GameManager.ChoosePrint(n);
-        //}
-
-        public static List<int> CorrectionSort(List<int> n)
+        public static List<int> CorrectionSort(List<int> numbers) // Sortiert durch Rückspringen nach jedem Tausch
         {
             int temp;
             Console.WriteLine("CorrectionSort sorting:");
 
-            for (int i = 0; i < n.Count;)
+            for (int i = 0; i < numbers.Count;)
             {
-                if (i < n.Count - 1 && i >= 0 && n[i] > n[i + 1])
+                if (i < numbers.Count - 1 && i >= 0 && numbers[i] > numbers[i + 1])
                 {
-                    temp = n[i];
-                    n[i] = n[i + 1];
-                    n[i + 1] = temp;
+                    temp = numbers[i];
+                    numbers[i] = numbers[i + 1];
+                    numbers[i + 1] = temp;
                     i--;
-                    RoundFinished?.Invoke(n);
+                    RoundFinished?.Invoke(numbers);
 
                 }
                 else { i++; }
 
             }
 
-            return n;
+            return numbers;
         }
     }
 }

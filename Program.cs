@@ -2,7 +2,7 @@
 {
     internal class Program
     {
-        static void Main()
+        static void Main() // Einstiegspunkt des Programms: startet den GameLoop und ermöglicht einen Neustart per Enter.
         {
             GameManager manager = new GameManager();
             while (true)
@@ -25,7 +25,7 @@
     }
 }
 
-//TestingOVonBubble();
+//TestingOVonBubble();  // Test ob der die BestCase Laufzeit wirklich O(n) ist. 
 
 //private static void TestingOVonBubble()
 //{

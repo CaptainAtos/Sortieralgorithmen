@@ -5,7 +5,7 @@
         private List<int>? m_myList;
 
         private int m_rounds = 0;
-        public void Run()
+        public void Run() // Führt den kompletten Ablauf des Programms aus.
         {
             ChooseRandomOrManualNumbers();
             ChoosePrintOperationsDuringSort();
@@ -14,23 +14,23 @@
             Reset();
         }
 
-        private void Reset()
+        private void Reset() // Setzt List und Rundenzähler zurück.
         {
             m_myList = null;
             m_rounds = 0;
         }
 
-        private void PrintOperations(List<int> _n)
+        private void PrintOperations(List<int> numbers) // Gibt jeden Sortierschritt + Rundennummer aus.
         {
             Console.WriteLine($"Operation:{++m_rounds}");
-            foreach (int p in _n)
+            foreach (int p in numbers)
             {
                 Console.Write($"{p}  ");
             }
             Console.WriteLine("\n");
         }
 
-        private void ChoosePrintOperationsDuringSort()
+        private void ChoosePrintOperationsDuringSort() // Legt fest, ob Sortierschritte währenddessen ausgegeben werden.
         {
             while (true)
             {
@@ -50,7 +50,7 @@
             }
         }
 
-        private void ChooseRandomOrManualNumbers()
+        private void ChooseRandomOrManualNumbers() // Auswahl: Zufallszahlen generieren oder eigene eingeben.
         {
             while (true)
             {
@@ -70,7 +70,7 @@
             }
         }
 
-        private void FillRandomNumbers()
+        private void FillRandomNumbers() // Erstellt eine Liste mit 10 zufälligen Zahlen.
         {
             List<int> n = new List<int>();
             Random rnd = new Random();
@@ -86,7 +86,7 @@
 
             m_myList = n;
         }
-        private void InputNumbers()
+        private void InputNumbers() // Liest Zahlen ein, bis der Nutzer "E" eingibt.
         {
             List<int> n = new List<int>();
             int _numbers;
@@ -120,7 +120,7 @@
 
             m_myList = n;
         }
-        private void ChooseSortingMethod()
+        private void ChooseSortingMethod() // Auswahl des Sortieralgorithmus.
         {
             while (true)
             {
@@ -140,14 +140,14 @@
                 return;
             }
         }
-        private void ChoosePrintingMethod()
+        private void ChoosePrintingMethod() // Auswahl, wie die Liste ausgegeben werden soll.
         {
             while (true)
             {
                 int number = 0;
                 Console.WriteLine(" Choose 1 for Ascending sorting \n Choose 2 for Descending sorting \n Choose 3 for ZigZag sorting");
                 string Input = Console.ReadLine()!;
-                bool sucess = int.TryParse(Input, out number);
+                bool success = int.TryParse(Input, out number);
 
                 switch (number)
                 {

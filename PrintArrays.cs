@@ -1,34 +1,36 @@
 ﻿namespace Sort
 {
-    internal class PrintArrays
+    internal class PrintArrays  
     {
-        public static void Ascending(List<int> n)
+        public static void Ascending(List<int> numbers)  // Gibt die Liste in aufsteigender Reihenfolge aus.
         {
             Console.WriteLine("Ascending sorted:");
-            foreach (int p in n)
+            foreach (int p in numbers)
                 Console.Write($"{p}  ");
         }
 
-        public static void Descending(List<int> n)
+        public static void Descending(List<int> numbers)  // Gibt die Liste rückwärts (absteigend) aus.
         {
             Console.WriteLine("Descending sorted:");
-            for (int i = n.Count - 1; i >= 0; i--)
+            for (int i = numbers.Count - 1; i >= 0; i--)
             {
-                Console.Write($"{n[i]}  ");
+                Console.Write($"{numbers[i]}  ");
             }
         }
 
-        public static void ZigZag(List<int> n)
+        public static void ZigZag(List<int> numbers)  // Gibt abwechselnd von vorne und hinten aus (Zickzack).
         {
-            int middleNumber = n.Count / 2;
-            Console.WriteLine("ZigZag sorted;");
-            for (int i = 0; i < n.Count / 2; i++)
+            int middleIndex = numbers.Count / 2;
+            Console.WriteLine("ZigZag sorted:");
+
+            for (int i = 0; i < numbers.Count / 2; i++)
             {
-                Console.WriteLine(n[i]);
-                Console.WriteLine(n[n.Count - 1 - i]);
+                Console.Write($"{numbers[i]}  ");
+                Console.Write($"{numbers[numbers.Count - 1 - i]}  ");
             }
-            if (n.Count % 2 != 0)
-                Console.WriteLine(middleNumber);
+
+            if (numbers.Count % 2 != 0)
+                Console.Write($"{numbers[middleIndex]}  ");
         }
     }
 }
